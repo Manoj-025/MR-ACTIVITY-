@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 MR Management System</h1>
+            <p>Track visits, manage orders, and analyze performance</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active">📋 Daily Activity</button>
+            
+        </div>
+
+        <!-- Daily Activity Tab -->
+        <div id="activity" class="tab-content active">
+            <div class="form-section">
+                <h3>📍 Daily Visit Report</h3>
+                <form action="https://sheetdb.io/api/v1/vrels0g20442j" method="post" id="activityForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="visitDate">Date of Visit</label>
+                            <input type="date" name="data[DATE]" id="visitDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="visitedPlace">ADDRESS </label>
+                            <input type="text" name="data[ADDRESS ]" id="visitedPlace" placeholder="BHOPAL" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactType">Contact Type</label>
+                            <select id="contactType"  name="data[CONTACT TYPE]" required>
+                                <option value="">Select Contact Type</option>
+                                <option value="Doctor">Doctor</option>
+                                <option value="Chemist">Chemist</option>
+                                <option value="Medical Shop">Medical Shop</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactName">Name of Contact Person</label>
+                            <input type="text" name="data[NAME OF CONTACT PERSON ]" id="contactName" placeholder="Dr. Smith / Mr. Patel" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactNumber">Contact Number</label>
+                            <input type="tel" id="contactNumber" name="data[CONTACT NUMBER]"  placeholder="+91 9876543210" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="visitTime">Time of Visit</label>
+                            <input type="time" name="data[VISITED TIME]"  id="visitTime" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="visitNotes">Notes (Optional)</label>
+                            <textarea id="visitNotes" rows="3" name="data[NOTE ]"  placeholder="Meeting outcome, follow-up required, etc."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">📊 Submit Activity Report</button>
+                </form>
+            </div>
+        </div>
+
+      
+</body>
+</html>
